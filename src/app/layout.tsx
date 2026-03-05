@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
+import Script from "next/script";
+
+import { getAdSenseClient } from "@/lib/google-ads";
 import "./globals.css";
 
 const SITE_URL = "https://k161196.github.io/jsonl-formatter";
@@ -14,6 +17,10 @@ const ibmPlexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
   subsets: ["latin"],
 });
+
+const adSenseClient = getAdSenseClient(
+  process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_CLIENT,
+);
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://k161196.github.io"),
@@ -60,6 +67,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${spaceGrotesk.variable} ${ibmPlexMono.variable}`}>
+        {adSenseClient ? (
+          <Script
+            id="google-adsense"
+            async
+            strategy="afterInteractive"
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adSenseClient}`}
+            crossOrigin="anonymous"
+          />
+        ) : null}
         {children}
       </body>
     </html>

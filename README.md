@@ -20,6 +20,20 @@ npm install
 npm run dev
 ```
 
+### Google Ads setup
+
+Set these env vars (for local use `.env.local`):
+
+```bash
+NEXT_PUBLIC_GOOGLE_ADSENSE_CLIENT=ca-pub-xxxxxxxxxxxxxxxx
+NEXT_PUBLIC_GOOGLE_AD_SLOT_TOP=1234567890
+NEXT_PUBLIC_GOOGLE_AD_SLOT_BOTTOM=0987654321
+```
+
+Behavior:
+- Ads script loads only when `NEXT_PUBLIC_GOOGLE_ADSENSE_CLIENT` is set.
+- Each ad slot renders only when the matching slot env var exists.
+
 ## Quality gate
 
 ```bash

@@ -26,6 +26,15 @@
   color: #415269;
 }
 
+.adContainer {
+  margin-top: 1rem;
+  border: 1px solid #d5dee5;
+  border-radius: 14px;
+  background: #fff;
+  padding: 0.45rem 0.6rem;
+  box-shadow: 0 10px 25px -18px rgba(14, 23, 36, 0.45);
+}
+
 .toolbar {
   margin-top: 1.2rem;
   display: flex;

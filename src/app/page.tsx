@@ -10,6 +10,8 @@ import {
 } from "react";
 import ReactMarkdown from "react-markdown";
 
+import { GoogleAdSlot } from "@/components/google-ad-slot";
+import { getAdSenseClient, getAdSlotId } from "@/lib/google-ads";
 import { findMarkdownFields } from "@/lib/markdown-fields";
 import { parseJsonl } from "@/lib/jsonl";
 import styles from "./page.module.css";
@@ -25,6 +27,14 @@ const JSON_LD = {
   applicationCategory: "DeveloperApplication",
   operatingSystem: "Any",
 };
+
+const adSenseClient = getAdSenseClient(
+  process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_CLIENT,
+);
+const topAdSlot = getAdSlotId(process.env.NEXT_PUBLIC_GOOGLE_AD_SLOT_TOP);
+const bottomAdSlot = getAdSlotId(
+  process.env.NEXT_PUBLIC_GOOGLE_AD_SLOT_BOTTOM,
+);
 
 function JsonInteractiveView({
   value,
@@ -308,6 +318,12 @@ export default function Home() {
         </p>
       </header>
 
+      {adSenseClient && topAdSlot ? (
+        <section className={styles.adContainer} aria-label="Sponsored">
+          <GoogleAdSlot adClient={adSenseClient} adSlot={topAdSlot} />
+        </section>
+      ) : null}
+
       <section className={styles.toolbar}>
         <button type="button" onClick={applySample}>
           Sample
@@ -410,6 +426,12 @@ export default function Home() {
           )}
         </article>
       </section>
+
+      {adSenseClient && bottomAdSlot ? (
+        <section className={styles.adContainer} aria-label="Sponsored">
+          <GoogleAdSlot adClient={adSenseClient} adSlot={bottomAdSlot} />
+        </section>
+      ) : null}
 
       {activeMarkdown ? (
         <div
