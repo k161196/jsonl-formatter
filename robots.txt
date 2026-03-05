@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://k161196.github.io/jsonl-formatter
+Sitemap: https://k161196.github.io/jsonl-formatter/sitemap.xml
