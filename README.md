@@ -10,6 +10,7 @@ Fast JSON Lines validator + formatter in Next.js.
 - JSONL validation: line-by-line parse with line-numbered errors.
 - Final trailing empty line allowed (matches jsonlines validator behavior).
 - SEO-friendly metadata + schema.org `WebApplication` markup.
+- Open Graph + Twitter metadata included.
 - Static export ready for GitHub Pages (`gh-pages` branch).
 
 ## Local dev
