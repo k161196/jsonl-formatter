@@ -23,6 +23,8 @@
 # misc
 .DS_Store
 *.pem
+.worktrees/
+.worktree/
 
 # debug
 npm-debug.log*

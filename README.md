@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# JSONL Formatter
 
-## Getting Started
+Fast JSON Lines validator + formatter in Next.js.
 
-First, run the development server:
+## Features
+
+- Left pane: editable JSONL input.
+- Right pane: formatted JSON per line (`JSON.stringify(..., null, 2)` style).
+- For large string fields, hover the key in JSON output to reveal `View Markdown` popup button.
+- JSONL validation: line-by-line parse with line-numbered errors.
+- Final trailing empty line allowed (matches jsonlines validator behavior).
+- SEO-friendly metadata + schema.org `WebApplication` markup.
+- Static export ready for GitHub Pages (`gh-pages` branch).
+
+## Local dev
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Quality gate
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run test
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy to GitHub Pages
 
-## Learn More
+### Manual
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+export GITHUB_REPOSITORY=your-user/your-repo
+npm run deploy
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This builds to `out/` and publishes to the `gh-pages` branch.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### CI
 
-## Deploy on Vercel
+Workflow: `.github/workflows/deploy.yml`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Trigger: push to `main`
+- Action: build static site + publish `out/` to `gh-pages`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Behavior references used
+
+- JSONL validation model from `jsonlines.org` validator source:
+  `https://github.com/wardi/jsonlines/blob/main/javascripts/validator.js`
+- JSON formatting model from `jsonformatter.org` (`$.parseJSON` + `JSON.stringify`)
+  in `https://jsonformatter.org/dist/4.1/js/jsontools-min.js`
